@@ -69,7 +69,7 @@ object LiliHub {
         started = true
         appCtx = ctx.applicationContext
         manager = AgentManager()
-        manager.register(VoiceAgent(LiliVoice()))
+        manager.register(VoiceAgent(LiliHubVoiceEngine()))
         manager.register(TaskAgent { text -> say("মনে করিয়ে দিচ্ছি: $text") })
         manager.register(browser)
         manager.register(MuseAgent(appCtx))
