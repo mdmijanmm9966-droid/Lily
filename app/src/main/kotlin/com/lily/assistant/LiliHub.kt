@@ -238,11 +238,11 @@ object LilyHubBrowser {
                 if (!resp.isSuccessful) return@withContext "⚠ ওয়েবসাইট লোড ব্যর্থ (${resp.code})"
                 val raw = resp.body?.string().orEmpty()
                 val text = raw
-                    .replace(Regex("<script[^>]*>[\s\S]*?</script>", RegexOption.IGNORE_CASE), " ")
-                    .replace(Regex("<style[^>]*>[\s\S]*?</style>", RegexOption.IGNORE_CASE), " ")
+                    .replace(Regex("""<script[^>]*>[\s\S]*?</script>""", RegexOption.IGNORE_CASE), " ")
+                    .replace(Regex("""<style[^>]*>[\s\S]*?</style>""", RegexOption.IGNORE_CASE), " ")
                     .replace(Regex("<[^>]+>"), " ")
                     .replace(Regex("&nbsp;"), " ")
-                    .replace(Regex("\s+"), " ")
+                    .replace(Regex("""\s+"""), " ")
                     .trim()
                 if (text.isBlank()) "পৃষ্ঠায় কোনো টেক্সট পাওয়া যায়নি।" else text.take(1500)
             }
@@ -323,7 +323,7 @@ object LilyHubBrowser {
 }
 
 /** Lili's own voice: the live session says the text. */
-private class LiliVoice : VoiceEngine {
+private class LiliHubVoiceEngine : VoiceEngine {
     override fun speak(text: String) {
         if (LiliHub.isPausedForCallOrExternalMic) return
         AppState.messages.add(Msg("model", text))
