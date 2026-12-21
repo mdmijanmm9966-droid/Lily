@@ -1,0 +1,6 @@
+{
+  "name": "Lily",
+  "description": "Smart Bengali AI Assistant with Voice, Meta Messenger/WhatsApp auto-reply, YouTube Studio agent, AI Haircut, Currency checker, Ten Action shop, MotionStudio agent, and Daily News.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
